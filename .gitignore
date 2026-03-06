@@ -5,23 +5,38 @@
 # Claude config (local tooling)
 .claude/
 
-# Kaggle API credentials
+# Kaggle API credentials — never commit tokens
+.kaggle/
 kaggle.json
-.kaggle/kaggle.json
-.kaggle/access_token.txt
-# Data files
+*.kaggle*
+access_token.txt
+access_token
+
+# Raw competition data (re-downloadable via kaggle CLI)
 data/
 
-# Experiment outputs / submissions
+# Experiment outputs & submissions (large, re-generatable)
 submissions/
 
-# Large model files
+# Optuna study databases
+*.db
+optuna_study.db
+
+# Saved model artefacts
 *.pkl
 *.joblib
 *.pt
 *.pth
 *.h5
+*.hdf5
 *.onnx
+*.cbm
+*.bin
+saved_models/
+
+# Market odds (may contain proprietary/private data)
+market_odds*.csv
+odds*.csv
 
 # =========================
 # Python
@@ -30,22 +45,46 @@ submissions/
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyo
+*.pyd
 
 # Virtual environments
 venv/
-.env/
+.venv/
+env/
 .env
+*.env
 
-# Distribution
+# Distribution / packaging
 build/
 dist/
 *.egg-info/
+*.egg
+MANIFEST
+pip-wheel-metadata/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+.pytype/
+.pyre/
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.coveragerc
 
 # =========================
 # Jupyter
 # =========================
 
 .ipynb_checkpoints/
+*.ipynb_checkpoints
+# Uncomment if you want to strip notebook outputs before committing:
+# *.ipynb
 
 # =========================
 # IDE
@@ -53,16 +92,41 @@ dist/
 
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
+.spyderproject.spl
+.spyproject/
+.ropeproject/
 
 # =========================
 # OS
 # =========================
 
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
 Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
 
 # =========================
-# Logs
+# Logs & temp files
 # =========================
 
 *.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej

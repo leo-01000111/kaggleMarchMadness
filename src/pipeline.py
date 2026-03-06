@@ -23,6 +23,7 @@ from .features import (
     build_seed_features,
     build_seed_matchup_features,
 )
+from .features.coaches import build_coach_features, build_conference_features
 
 
 # ── Data Loading ─────────────────────────────────────────────────────────────
@@ -38,6 +39,9 @@ def load_data(data_dir: str) -> dict[str, pd.DataFrame]:
         "massey":          pd.read_csv(d / "MMasseyOrdinals.csv"),
         "teams":           pd.read_csv(d / "MTeams.csv"),
         "seasons":         pd.read_csv(d / "MSeasons.csv"),
+        "coaches":         pd.read_csv(d / "MTeamCoaches.csv"),
+        "conf_teams":      pd.read_csv(d / "MTeamConferences.csv"),
+        "conferences":     pd.read_csv(d / "Conferences.csv"),
     }
 
 
@@ -63,12 +67,24 @@ def build_team_features(data: dict) -> pd.DataFrame:
     print("  -> Seeds ...")
     seeds = build_seed_features(data["seeds"])
 
+    print("  -> Coach features ...")
+    coaches = build_coach_features(
+        data["coaches"], data["tourney_compact"], data["reg_compact"]
+    )
+
+    print("  -> Conference features ...")
+    conf = build_conference_features(
+        data["conf_teams"], stats, data["seeds"]
+    )
+
     # ── Join everything ──────────────────────────────────────────────────────
     team_feats = (
         stats
-        .merge(elo,    on=["Season", "TeamID"], how="left")
-        .merge(massey, on=["Season", "TeamID"], how="left")
-        .merge(seeds,  on=["Season", "TeamID"], how="left")
+        .merge(elo,     on=["Season", "TeamID"], how="left")
+        .merge(massey,  on=["Season", "TeamID"], how="left")
+        .merge(seeds,   on=["Season", "TeamID"], how="left")
+        .merge(coaches, on=["Season", "TeamID"], how="left")
+        .merge(conf,    on=["Season", "TeamID"], how="left")
     )
 
     return team_feats

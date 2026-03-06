@@ -170,19 +170,31 @@ def train_final_models(
     df: pd.DataFrame,
     feature_cols: list[str],
     ensemble_weights: dict | None = None,
+    xgb_params: dict | None = None,
+    lgb_params: dict | None = None,
 ) -> dict:
     """
     Train final models on ALL available labelled data.
+    Accepts optional tuned hyperparameter dicts from Optuna.
     Returns dict of fitted models.
     """
     X = df[feature_cols].fillna(-999)
     y = df["Target"]
 
-    models = {
-        "lgb": _lgb_model(),
-        "xgb": _xgb_model(),
-        "lr":  _lr_model(),
-    }
+    lgb_m = _lgb_model()
+    xgb_m = _xgb_model()
+
+    if lgb_params:
+        safe = {k: v for k, v in lgb_params.items()
+                if k not in ("objective", "verbose", "metric")}
+        lgb_m.set_params(**safe)
+    if xgb_params:
+        safe = {k: v for k, v in xgb_params.items()
+                if k not in ("eval_metric", "verbosity",
+                             "use_label_encoder", "n_jobs")}
+        xgb_m.set_params(**safe)
+
+    models = {"lgb": lgb_m, "xgb": xgb_m, "lr": _lr_model()}
     for name, m in models.items():
         print(f"  Training {name} on {len(y)} samples ...")
         m.fit(X, y)
