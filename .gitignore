@@ -1,0 +1,68 @@
+# =========================
+# Project specific
+# =========================
+
+# Claude config (local tooling)
+.claude/
+
+# Kaggle API credentials
+kaggle.json
+.kaggle/kaggle.json
+.kaggle/access_token.txt
+# Data files
+data/
+
+# Experiment outputs / submissions
+submissions/
+
+# Large model files
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5
+*.onnx
+
+# =========================
+# Python
+# =========================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.env
+
+# Distribution
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Jupyter
+# =========================
+
+.ipynb_checkpoints/
+
+# =========================
+# IDE
+# =========================
+
+.vscode/
+.idea/
+
+# =========================
+# OS
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+
+*.log
